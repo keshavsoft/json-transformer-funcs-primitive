@@ -112,6 +112,87 @@ console.log(element);
 
 ---
 
+## 🧹 Rich Templates & Sanitization (`withSanitize`)
+
+As templates grow richer (for example, an `<input>` mold listing every optional HTML attribute like `type`, `placeholder`, `autocomplete`, `readonly`, `required`, etc.), consumers rarely supply every single field in `inElement`.
+
+Instead of forcing consumers to pass dummy values or leaving raw `"${placeholder}"` strings behind, `withSanitize` separates **mold preparation** from **cleanup**:
+
+1. **Static keys stay untouched:** Non-template values (e.g. `"tagName": "input"`, `"class": "form-control"`) are always preserved.
+2. **Supplied `${tokens}` are replaced:** Any key present in `inElement` is substituted as usual.
+3. **Unsupplied `${tokens}` are pruned:** A final `sanitize` pass walks the resolved tree and removes any object key (or array item) whose string value still contains `${...}`—while keeping plain `$` strings like `"$100"` intact.
+
+| Export | Behavior on Unsupplied `${tokens}` | Use Case |
+| :--- | :--- | :--- |
+| `startFunc` (`default`) | Leaves `"${token}"` as-is | Strict/partial multi-pass templates or debugging missing fields |
+| `withSanitize` | Omits keys/items still containing `${...}` | Rich, schema-complete molds consumed with minimal data |
+
+### Example (`withSanitize`)
+
+```javascript
+import { withSanitize } from "json-transformer-funcs-primitive";
+
+const data = {
+  columnName: "itemName",
+  label: "KeshavSoft"
+};
+
+const template = {
+  tagName: "div",
+  attributes: { class: "mb-3" },
+  children: [
+    {
+      tagName: "label",
+      textContent: "${label}",
+      attributes: { for: "${columnName}", class: "form-label fw-semibold" }
+    },
+    {
+      tagName: "input",
+      attributes: {
+        type: "${type}",
+        id: "${columnName}",
+        name: "${name}",
+        class: "form-control",
+        autocomplete: "${autocomplete}",
+        placeholder: "${placeholder}"
+      }
+    }
+  ]
+};
+
+const element = withSanitize(data, template);
+console.log(element);
+```
+
+**Output:**
+```json
+{
+  "tagName": "div",
+  "attributes": {
+    "class": "mb-3"
+  },
+  "children": [
+    {
+      "tagName": "label",
+      "textContent": "KeshavSoft",
+      "attributes": {
+        "for": "itemName",
+        "class": "form-label fw-semibold"
+      }
+    },
+    {
+      "tagName": "input",
+      "attributes": {
+        "id": "itemName",
+        "class": "form-control"
+      }
+    }
+  ]
+}
+```
+
+---
+
 ## 🌲 Global Registry: The `window.ks` Family Tree
 
 Starting in **v1.9.0**, `json-transformer-funcs-primitive` automatically registers onto `globalThis.ks` (or `window.ks` in browsers) into a structured transformer family tree:

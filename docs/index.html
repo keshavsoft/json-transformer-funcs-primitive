@@ -282,6 +282,61 @@ const result = window.ks.applyTemplate(data, template);
 // or:
 const result = window.ks.transformerFuncs.primitive.applyTemplate(data, template);</code></pre>
 
+      <!-- SECTION 5: RICH TEMPLATES & SANITIZATION -->
+      <h2>5. Rich Templates &amp; Sanitization (<code>withSanitize</code>)</h2>
+      <p>
+        As templates grow richer—such as an <code>&lt;input&gt;</code> mold declaring dozens of optional HTML attributes (<code>type</code>, <code>placeholder</code>, <code>autocomplete</code>, <code>readonly</code>, <code>required</code>)—consumers rarely supply every single field in <code>inElement</code>.
+      </p>
+      <p>
+        <code>withSanitize</code> cleanly separates <strong>mold preparation</strong> from <strong>output cleanup</strong>:
+      </p>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <div class="concept-icon">🧱</div>
+          <div class="concept-title">Static Keys Stay</div>
+          <div class="concept-role">Non-Template Values</div>
+          <div class="concept-desc">
+            Literal values like <code>"tagName": "input"</code> and <code>"class": "form-control"</code> are always preserved in the output.
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-icon">🔄</div>
+          <div class="concept-title">Supplied Tokens Fill</div>
+          <div class="concept-role">Matched Keys</div>
+          <div class="concept-desc">
+            Any <code>${key}</code> present in <code>inElement</code> is replaced normally via <code>startFunc</code>.
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-icon">🧹</div>
+          <div class="concept-title">Unsupplied Tokens Pruned</div>
+          <div class="concept-role">Sanitize Pass</div>
+          <div class="concept-desc">
+            Object keys or array items still containing <code>${...}</code> are omitted—while plain <code>$</code> values like <code>"$100"</code> remain untouched.
+          </div>
+        </div>
+      </div>
+
+      <pre><code>import { withSanitize } from "json-transformer-funcs-primitive";
+
+const data = { columnName: "itemName", label: "KeshavSoft" };
+
+const template = {
+  tagName: "input",
+  attributes: {
+    type: "${type}",
+    id: "${columnName}",
+    class: "form-control",
+    placeholder: "${placeholder}"
+  }
+};
+
+const result = withSanitize(data, template);
+// result.attributes -> { id: "itemName", class: "form-control" }</code></pre>
+
       <div class="page-nav">
         <span></span>
         <a href="user/index.html">Next: Read the User Guide &rarr;</a>

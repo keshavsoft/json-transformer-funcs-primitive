@@ -157,8 +157,68 @@ const resolved = window.ks.transformerFuncs.primitive.applyTemplate(inElement, i
         <li>You can safely cache, reuse, and share template definitions across thousands of calls without contamination.</li>
       </ul>
 
-      <!-- SECTION 4: PARAMETER CONVENTIONS -->
-      <h2>4. KeshavSoft Coding Conventions</h2>
+      <!-- SECTION 4: WITH SANITIZE -->
+      <h2>4. Rich Templates &amp; <code>withSanitize</code></h2>
+      <p>
+        When working with rich blueprints containing many optional <code>${placeholder}</code> fields, use the named <code>withSanitize</code> export to automatically prune any keys or array items whose <code>${...}</code> tokens were not supplied in <code>inElement</code>:
+      </p>
+      <pre><code>import { startFunc, withSanitize } from "json-transformer-funcs-primitive";
+
+const cleanNode = withSanitize(inElement, inTemplate, showLog);</code></pre>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Export</th>
+              <th>Unsupplied <code>${token}</code> Behavior</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>startFunc</code> (default)</td>
+              <td>Keeps raw <code>"${token}"</code> strings in output</td>
+              <td>Multi-pass interpolation or debugging missing fields</td>
+            </tr>
+            <tr>
+              <td><code>withSanitize</code></td>
+              <td>Omits keys and array items still containing <code>${...}</code></td>
+              <td>Rich templates consumed with minimal data dictionaries</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <pre><code>const data = { columnName: "itemName", label: "KeshavSoft" };
+
+const template = {
+  tagName: "div",
+  attributes: { class: "mb-3" },
+  children: [
+    {
+      tagName: "label",
+      textContent: "${label}",
+      attributes: { for: "${columnName}", class: "form-label fw-semibold" }
+    },
+    {
+      tagName: "input",
+      attributes: {
+        type: "${type}",
+        id: "${columnName}",
+        name: "${name}",
+        class: "form-control",
+        autocomplete: "${autocomplete}"
+      }
+    }
+  ]
+};
+
+const result = withSanitize(data, template);
+// Input attributes become: { id: "itemName", class: "form-control" }</code></pre>
+
+      <!-- SECTION 5: PARAMETER CONVENTIONS -->
+      <h2>5. KeshavSoft Coding Conventions</h2>
       <p>
         All KeshavSoft modules follow a strict variable naming standard:
       </p>
