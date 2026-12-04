@@ -139,7 +139,7 @@ export default registerGlobal;</code></pre>
 
       <h3>C. <code>guard/guard.js</code> &bull; The Gatekeeper</h3>
       <p>
-        Validates arguments prior to execution. If <code>inTemplate</code> is null, undefined, or a non-object primitive, or if <code>inElement</code> is an array or non-object, it halts immediately with a descriptive <code>TypeError</code>.
+        The v9 guard documented in this pipeline rejects arrays and requires an object data dictionary. The current v12 entry point also accepts a string as <code>inElement</code> for exact <code>${rowValue}</code> pass-through; other primitives and arrays are rejected. Missing templates and invalid input types raise a descriptive <code>TypeError</code>.
       </p>
 
       <h3>D. <code>src/v9/index.js</code> &bull; The Orchestrator</h3>

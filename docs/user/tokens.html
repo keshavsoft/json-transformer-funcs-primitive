@@ -59,7 +59,7 @@
       <h2>1. Standard Tokens: <code>${key}</code></h2>
       <p>
         The engine scans string attributes and textContent using the regular expression <code>/\$\{(\w+)\}/g</code>.
-        Whenever a key inside <code>${key}</code> is defined in the data dictionary (<code>inElement[key] !== undefined</code>), the token is replaced with its string representation.
+        For object inputs, whenever a key inside <code>${key}</code> is defined in the data dictionary (<code>inElement[key] !== undefined</code>), the token is replaced with its string representation. A string input is treated as a raw value only by an exact <code>${rowValue}</code> template.
       </p>
 
       <h3>Multiple Tokens in One String</h3>
@@ -109,9 +109,9 @@ const template = {
 const result = applyTemplate(data, template);
 // result.textContent === 3 (typeof number)</code></pre>
 
-      <h3>B. <code>${rowValue}</code> &bull; Raw Data Pass-Through</h3>
+      <h3>B. <code>${rowValue}</code> &bull; Raw Value Pass-Through</h3>
       <p>
-        When a string template is exactly <code>"${rowValue}"</code> and <code>inElement.rowData</code> exists, the engine returns the underlying <code>rowData</code> value directly (including objects or primitives).
+        When a string template is exactly <code>"${rowValue}"</code>, the engine returns <code>inElement.rowData</code> if that property exists. If <code>inElement</code> itself is a string, it returns that string directly.
       </p>
       <pre><code>const data = {
   rowData: { userId: 90210, role: "Administrator", tier: "Gold" }
@@ -120,7 +120,10 @@ const result = applyTemplate(data, template);
 const template = "${rowValue}";
 
 const result = applyTemplate(data, template);
-// result === { userId: 90210, role: "Administrator", tier: "Gold" }</code></pre>
+// result === { userId: 90210, role: "Administrator", tier: "Gold" }
+
+const stringResult = applyTemplate("itemName", "${rowValue}");
+// stringResult === "itemName"</code></pre>
 
       <!-- SECTION 3: COMPARISON -->
       <h2>3. Comparison: Primitive vs Other Template Engines</h2>

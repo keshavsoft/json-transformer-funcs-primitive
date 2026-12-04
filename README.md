@@ -48,7 +48,7 @@ Before rendering to the real DOM, these templates need to be populated with dyna
 Think of it this way:
 
 * **The Mold (`inTemplate`)**: The structural blueprint of the HTML element containing `${placeholder}` tokens in its tag, attributes, textContent, or nested children.
-* **The Filling (`inElement`)**: A plain data dictionary providing the dynamic values for those tokens.
+* **The Filling (`inElement`)**: Usually a plain data dictionary for named tokens; a raw string can also be passed through `${rowValue}`.
 * **The Engine (`applyTemplate`)**: Injects the data into the mold with zero side-effects, returning an immutable, fully resolved element tree.
 
 ```
@@ -235,7 +235,7 @@ const resolved = applyTemplate(inElement, inTemplate, showLog);
 
 | Parameter | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
-| `inElement` | `Object` | **Yes** | Plain object dictionary providing values for `${tokens}`. |
+| `inElement` | `Object` \| `String` | **Yes** | Plain object dictionary for `${tokens}`, or a string used directly by `${rowValue}`. |
 | `inTemplate` | `Object` \| `String` | **Yes** | JSON-to-DOM template node or template string to interpolate. |
 | `showLog` | `Boolean` | No | Optional debug flag to log incoming arguments to console. |
 
@@ -249,10 +249,9 @@ The engine protects your pipeline with strict, non-negotiable guards (throwing `
 
 | Input Condition | Thrown Error | Rationale |
 | :--- | :--- | :--- |
-| `inTemplate === null` or `undefined` | `TypeError: inTemplate is undefined or null` | Prevents operating on missing blueprints. |
-| `typeof inTemplate !== "object"` and `!== "string"` | `TypeError: inTemplate is not an object or string` | Blueprint must be a valid AST or string. |
-| `!inElement` or `typeof inElement !== "object"` | `TypeError: inElement is not an object` | Data source must be a valid dictionary. |
-| `Array.isArray(inElement)` | `TypeError: inElement is an array` | Arrays belong in 1D/2D mappers, not the primitive atom. |
+| `inTemplate` is `null` or `undefined` | `TypeError: inTemplate is required` | Prevents operating on missing blueprints. |
+| `inTemplate` is neither an object nor a string | `TypeError: inTemplate must be an object or string` | Blueprint must be a valid AST or string. |
+| `inElement` is neither an object nor a string, or is an array | `TypeError: inElement must be an object or string` | Data must be a dictionary or a raw string; arrays belong in 1D/2D mappers. |
 
 ### Immutability Guarantee
 `applyTemplate` **never** mutates your original `inTemplate`. It immediately executes:
@@ -283,8 +282,8 @@ const result = applyTemplate(data, template);
 // result.textContent === 4  (number, not string!)
 ```
 
-### 2. `${rowValue}` (Raw Object Extraction)
-When `inTemplate` is exactly `"${rowValue}"` and `inElement.rowData` exists, the engine returns the **raw data value** directly (even if it is an object):
+### 2. `${rowValue}` (Raw Value Extraction)
+When `inTemplate` is exactly `"${rowValue}"`, the engine returns `inElement.rowData` when present, or returns `inElement` itself when it is a string:
 
 ```javascript
 const data = {
@@ -293,6 +292,9 @@ const data = {
 
 const result = applyTemplate(data, "${rowValue}");
 // result === { id: 101, sku: "A-992", stock: 45 }
+
+const stringResult = applyTemplate("itemName", "${rowValue}");
+// stringResult === "itemName"
 ```
 
 ---

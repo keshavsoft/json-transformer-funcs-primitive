@@ -55,7 +55,7 @@
         </div>
         <h1>User <span class="gradient-text">Guide</span></h1>
         <div class="lead">
-          Learn how to pass data dictionaries, structure element blueprints, and safely interpolate dynamic values.
+          Learn how to pass data dictionaries or raw string values, structure element blueprints, and safely interpolate dynamic values.
         </div>
       </div>
 
@@ -86,9 +86,9 @@ const resolved = window.ks.transformerFuncs.primitive.applyTemplate(inElement, i
           <tbody>
             <tr>
               <td><code>inElement</code></td>
-              <td><code>Plain Object</code></td>
+              <td><code>Object | String</code></td>
               <td><strong>Required</strong></td>
-              <td>A key-value dictionary used to replace matching <code>${key}</code> tokens.</td>
+              <td>A key-value dictionary for matching <code>${key}</code> tokens, or a raw string returned by an exact <code>${rowValue}</code> template.</td>
             </tr>
             <tr>
               <td><code>inTemplate</code></td>
@@ -124,23 +124,18 @@ const resolved = window.ks.transformerFuncs.primitive.applyTemplate(inElement, i
           <tbody>
             <tr>
               <td><code>inTemplate</code> is <code>null</code> or <code>undefined</code></td>
-              <td><code>TypeError: inTemplate is undefined or null</code></td>
+              <td><code>TypeError: inTemplate is required</code></td>
               <td>Prevents silent no-ops when templates fail to load from server.</td>
             </tr>
             <tr>
-              <td><code>inTemplate</code> is not an Object or String</td>
-              <td><code>TypeError: inTemplate is not an object or string</code></td>
+              <td><code>inTemplate</code> is neither an Object nor a String</td>
+              <td><code>TypeError: inTemplate must be an object or string</code></td>
               <td>Guarantees that only valid JSON AST nodes or string templates enter the pipeline.</td>
             </tr>
             <tr>
-              <td><code>inElement</code> is an Array</td>
-              <td><code>TypeError: inElement is an array</code></td>
-              <td>Enforces the 0D/Atom boundary. Array mapping belongs to <code>1D</code> (one-dimension).</td>
-            </tr>
-            <tr>
-              <td><code>inElement</code> is not an Object</td>
-              <td><code>TypeError: inElement is not an object</code></td>
-              <td>Tokens can only be resolved against structured key-value dictionaries.</td>
+              <td><code>inElement</code> is an Array or is neither an Object nor a String</td>
+              <td><code>TypeError: inElement must be an object or string</code></td>
+              <td>Pass a dictionary for named tokens or a raw string for <code>${rowValue}</code>; array mapping belongs to <code>1D</code>.</td>
             </tr>
           </tbody>
         </table>
