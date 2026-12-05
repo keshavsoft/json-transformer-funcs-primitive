@@ -1,4 +1,5 @@
 import MonacoEditor from './monaco/MonacoEditor.js';
+import addListeners from './addListeners/index.js';
 
 const specEditor = new MonacoEditor({
     elementId: 'specEditorId',
@@ -10,6 +11,7 @@ const specEditor = new MonacoEditor({
 
 const start = async () => {
     try {
+        addListeners();
         await Promise.all([
             specEditor.initialize()
         ]);

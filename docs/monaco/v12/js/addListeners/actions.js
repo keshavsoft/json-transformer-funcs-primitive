@@ -1,5 +1,5 @@
 export const actions = {
-  renderButtonClickFuncs: (event, matchElement) => {
+  renderButtonClickFunc: (event, matchElement) => {
     console.log("event, matchElement : ", event, matchElement);
 
   }
