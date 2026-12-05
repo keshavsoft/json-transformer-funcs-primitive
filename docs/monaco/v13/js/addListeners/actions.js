@@ -5,7 +5,8 @@ export const actions = {
   },
   generateSpecButtonClickFunc: (event, matchElement) => {
     console.log("kkkkkkkkk, matchElement : ", event, matchElement);
-
+    const applyTemplate = window.ks.transformer.funcs.primitive.applyTemplate;
+    const result = applyTemplate(data, template, true);
   }
 };
 
