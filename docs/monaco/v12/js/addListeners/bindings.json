@@ -1,0 +1,7 @@
+[
+  {
+    "event": "click",
+    "selector": "#renderButtonId",
+    "action": "renderButtonClickFunc"
+  }
+]

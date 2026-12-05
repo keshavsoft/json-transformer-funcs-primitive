@@ -13,11 +13,9 @@ const start = async () => {
         await Promise.all([
             specEditor.initialize()
         ]);
-
-        status.textContent = 'Both Monaco editors are ready.';
     } catch (error) {
         console.error(error);
-    }
+    };
 };
 
 start();
