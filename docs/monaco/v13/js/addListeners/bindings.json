@@ -3,10 +3,5 @@
     "event": "click",
     "selector": "#generateSpecButtonId",
     "action": "generateSpecButtonClickFunc"
-  },
-  {
-    "event": "click",
-    "selector": "#renderButtonId",
-    "action": "renderButtonClickFunc"
   }
 ]

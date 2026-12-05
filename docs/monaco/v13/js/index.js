@@ -17,12 +17,21 @@ const dataEditor = new MonacoEditor({
         null, 4)
 });
 
+const specEditor = new MonacoEditor({
+    elementId: 'specEditorId',
+    language: 'json',
+    value: JSON.stringify(
+        { name: "show the result here" },
+        null, 4)
+});
+
 const start = async () => {
     try {
-        addListeners();
+        addListeners({ templateEditor, dataEditor, specEditor });
         await Promise.all([
             templateEditor.initialize(),
-            dataEditor.initialize()
+            dataEditor.initialize(),
+            specEditor.initialize()
         ]);
     } catch (error) {
         console.error(error);
