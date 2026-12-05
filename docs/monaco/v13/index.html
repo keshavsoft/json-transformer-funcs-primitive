@@ -10,35 +10,53 @@
 </head>
 
 <body>
-    <main class="container-fluid p-3">
+    <main class="container-fluid p-3 p-lg-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <span class="fw-semibold text-dark">JSON Transformer</span>
+                <span class="badge rounded-pill text-bg-light border text-secondary">v13</span>
+            </div>
+            <button id="generateSpecButtonId" type="button" class="btn btn-primary btn-sm px-3 fw-semibold shadow-sm">
+                generate spec
+            </button>
+        </div>
 
         <div class="row g-3">
-            <div class="col">
-                <div id="templateEditorId" class="editor-host" aria-label="Columns JSON editor"></div>
-
-            </div>
-            <div class="col">
-                <div class="row">
-                    <div class="col">
-                        <button id="generateSpecButtonId">generate spec</button>
+            <div class="col-12 col-xl-4">
+                <div class="editor-card editor-card--template">
+                    <div class="editor-heading">
+                        <span class="editor-label">
+                            <span class="editor-dot editor-dot--template"></span>
+                            <span>Template</span>
+                        </span>
+                        <span class="editor-badge">json</span>
                     </div>
+                    <div id="templateEditorId" class="editor-host" aria-label="Template JSON editor"></div>
                 </div>
-                <div class="row">
-                    <div class="col">
-                        <div class="editor-card">
-                            <div class="editor-heading">
-                                <span>data</span>
-                                <span class="text-secondary small">json</span>
-                            </div>
-                            <div id="dataEditorId" class="editor-host" aria-label="Columns JSON editor"></div>
-                        </div>
-                    </div>
-                </div>
-
-
             </div>
-            <div class="col">
-                <div id="specEditorId" class="editor-host" aria-label="Columns JSON editor"></div>
+            <div class="col-12 col-xl-4">
+                <div class="editor-card editor-card--data">
+                    <div class="editor-heading">
+                        <span class="editor-label">
+                            <span class="editor-dot editor-dot--data"></span>
+                            <span>data</span>
+                        </span>
+                        <span class="editor-badge">json</span>
+                    </div>
+                    <div id="dataEditorId" class="editor-host" aria-label="Data JSON editor"></div>
+                </div>
+            </div>
+            <div class="col-12 col-xl-4">
+                <div class="editor-card editor-card--result">
+                    <div class="editor-heading">
+                        <span class="editor-label">
+                            <span class="editor-dot editor-dot--result"></span>
+                            <span>result</span>
+                        </span>
+                        <span class="editor-badge">json</span>
+                    </div>
+                    <div id="specEditorId" class="editor-host" aria-label="Result JSON editor"></div>
+                </div>
             </div>
         </div>
     </main>
