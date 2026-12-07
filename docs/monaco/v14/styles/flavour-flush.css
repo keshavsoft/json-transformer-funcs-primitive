@@ -1,0 +1,15 @@
+.editor-card--flush {
+    border: 1px solid #dce2ea;
+    border-radius: 0.5rem;
+    background: #ffffff;
+}
+
+.editor-card--flush .editor-heading {
+    background: #ffffff;
+    border-bottom: 1px solid #e7ebf0;
+    color: #0f172a;
+}
+
+.editor-card--flush .editor-body {
+    padding: 0;
+}

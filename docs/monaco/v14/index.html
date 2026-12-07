@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monaco Editor Base · V4</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="./styles/index.css" rel="stylesheet">
+    <link href="./styles/style1.css" rel="stylesheet">
+    <link href="./styles/style2.css" rel="stylesheet">
+    <link href="./styles/style3.css" rel="stylesheet">
+    <link href="./styles/style4.css" rel="stylesheet">
+    <link href="./styles/style5.css" rel="stylesheet">
+    <link href="./styles/style6.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container-fluid p-3">
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-xl-4">
+                <div class="style1-card">
+                    <div class="style1-heading">
+                        <span>style1 · flush</span>
+                        <span class="text-secondary small">template</span>
+                    </div>
+                    <div class="style1-body">
+                        <div id="templateEditorId" class="style1-host" aria-label="Template JSON editor"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+                <div class="style2-card">
+                    <div class="style2-heading">
+                        <span>style2 · 4-side padded</span>
+                        <button id="generateSpecButtonId" class="style2-btn" type="button">generate spec</button>
+                    </div>
+                    <div class="style2-body">
+                        <div id="dataEditorId" class="style2-host" aria-label="Data JSON editor"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+                <div class="style3-card">
+                    <div class="style3-heading">
+                        <span>style3 · elevated accent</span>
+                        <span class="style3-badge">spec</span>
+                    </div>
+                    <div class="style3-body">
+                        <div id="specEditorId" class="style3-host" aria-label="Spec JSON editor"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-xl-4">
+                <div class="style4-card">
+                    <div class="style4-heading">
+                        <span>style4 · dark IDE frame</span>
+                        <span class="style4-badge">vs-dark</span>
+                    </div>
+                    <div class="style4-body">
+                        <div id="style4EditorId" class="style4-host" aria-label="Style 4 preview editor"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+                <div class="style5-card">
+                    <div class="style5-heading">
+                        <span>style5 · left ribbon</span>
+                        <span class="small">json</span>
+                    </div>
+                    <div class="style5-body">
+                        <div id="style5EditorId" class="style5-host" aria-label="Style 5 preview editor"></div>
+                    </div>
+                    <div class="style5-footer">
+                        <span>UTF-8 · JSON</span>
+                        <span>Ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+                <div class="style6-card">
+                    <div class="style6-heading">
+                        <span>style6 · borderless inset</span>
+                        <span class="style6-badge">soft</span>
+                    </div>
+                    <div class="style6-body">
+                        <div id="style6EditorId" class="style6-host" aria-label="Style 6 preview editor"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        window.require = {
+            paths: {
+                vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'
+            }
+        };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js';
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return 'data:text/javascript;charset=utf-8,' + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+
+    <script type="module" src="https://keshavsoft.github.io/dom-primitive-bindings/dist/v8/min.js"></script>
+
+    <script type="module" src="https://keshavsoft.github.io/json-transformer-funcs-primitive/dist/v12/min.js"></script>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

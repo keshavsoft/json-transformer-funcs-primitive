@@ -1,0 +1,7 @@
+[
+  {
+    "event": "click",
+    "selector": "#generateSpecButtonId",
+    "action": "generateSpecButtonClickFunc"
+  }
+]

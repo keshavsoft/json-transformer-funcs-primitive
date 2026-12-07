@@ -1,0 +1,34 @@
+.editor-card--elevated {
+    border: 1px solid #dbe4f0;
+    border-top: 3px solid #2563eb;
+    border-radius: 0.6rem;
+    background: #ffffff;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+.editor-card--elevated .editor-heading {
+    background: #f8faff;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+.editor-card--elevated .editor-body {
+    padding: 10px;
+    background: #ffffff;
+}
+
+.editor-card--elevated .editor-host {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.4rem;
+    overflow: hidden;
+}
+
+.editor-badge {
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
