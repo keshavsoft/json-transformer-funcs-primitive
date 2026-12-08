@@ -25,41 +25,13 @@ const specEditor = new MonacoEditor({
         null, 4)
 });
 
-const style4Editor = new MonacoEditor({
-    elementId: 'style4EditorId',
-    language: 'json',
-    theme: 'vs-dark',
-    value: JSON.stringify(
-        { style: "style4.css", frame: "dark slate IDE" },
-        null, 4)
-});
-
-const style5Editor = new MonacoEditor({
-    elementId: 'style5EditorId',
-    language: 'json',
-    value: JSON.stringify(
-        { style: "style5.css", accent: "left ribbon + footer" },
-        null, 4)
-});
-
-const style6Editor = new MonacoEditor({
-    elementId: 'style6EditorId',
-    language: 'json',
-    value: JSON.stringify(
-        { style: "style6.css", frame: "borderless rounded inset" },
-        null, 4)
-});
-
 const start = async () => {
     try {
         addListeners({ templateEditor, dataEditor, specEditor });
         await Promise.all([
             templateEditor.initialize(),
             dataEditor.initialize(),
-            specEditor.initialize(),
-            style4Editor.initialize(),
-            style5Editor.initialize(),
-            style6Editor.initialize()
+            specEditor.initialize()
         ]);
     } catch (error) {
         console.error(error);

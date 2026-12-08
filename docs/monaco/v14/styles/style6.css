@@ -2,7 +2,7 @@
 .style6-card {
     display: flex;
     flex-direction: column;
-    height: min(42vh, 360px);
+    height: calc(100vh - 2rem);
     min-height: 270px;
     overflow: hidden;
     border: 0;
@@ -54,7 +54,7 @@
 
 @media (max-width: 1199.98px) {
     .style6-card {
-        height: 36vh;
+        height: calc(100vh - 2rem);
         min-height: 250px;
     }
 }
